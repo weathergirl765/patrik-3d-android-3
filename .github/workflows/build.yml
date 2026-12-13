@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -18,13 +19,32 @@ jobs:
       - name: Unpack Android project
         run: unzip -q patrik-v22-android-project.zip
 
+      - name: Add Patrick icon assets
+        run: |
+          unzip -q patrik-icon-assets.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          p = Path("patrik-v22-android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = re.sub(r'\s+android:icon="[^"]*"', '', s)
+          s = re.sub(r'\s+android:roundIcon="[^"]*"', '', s)
+          s = s.replace(
+              "<application",
+              '<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"',
+              1
+          )
+          p.write_text(s)
+          PY
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-          
-      - name: Download Three.js 0.160.0 into the app
+
+      - name: Download Three.js
         run: |
           mkdir -p patrik-v22-android/app/src/main/assets
           curl --fail --location --retry 3 \
