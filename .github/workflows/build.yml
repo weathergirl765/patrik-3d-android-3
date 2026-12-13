@@ -23,13 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
+          
       - name: Download Three.js 0.160.0 into the app
         run: |
           mkdir -p patrik-v22-android/app/src/main/assets
