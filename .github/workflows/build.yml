@@ -19,6 +19,52 @@ jobs:
       - name: Unpack Android project
         run: unzip -q patrik-v22-android-project.zip
 
+      - name: Create custom Android icon
+        run: |
+          pip install pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import re
+
+          source = Image.open("patrik-icon.png").convert("RGBA")
+          w, h = source.size
+          side = min(w, h)
+          left = (w - side) // 2
+          top = (h - side) // 2
+          source = source.crop((left, top, left + side, top + side))
+
+          base = Path("patrik-v22-android/app/src/main/res")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, size in sizes.items():
+              target = base / folder
+              target.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size, size), Image.Resampling.LANCZOS)
+              icon.save(target / "ic_launcher.png")
+              icon.save(target / "ic_launcher_round.png")
+
+          import shutil
+          shutil.rmtree(base / "mipmap-anydpi-v26", ignore_errors=True)
+
+          manifest = Path("patrik-v22-android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text()
+          text = re.sub(r'\s+android:icon="[^"]*"', '', text)
+          text = re.sub(r'\s+android:roundIcon="[^"]*"', '', text)
+          text = text.replace(
+              "<application",
+              '<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"',
+              1
+          )
+          manifest.write_text(text)
+          PY
+
       - name: Add Patrick icon assets
         run: |
           unzip -q patrik-icon-assets.zip
