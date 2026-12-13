@@ -17,8 +17,10 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unpack Android project
-        run: unzip -q patrik-v22-android-project.zip
-
+        run: |
+          unzip -q patrik-v22-android-project.zip
+          echo "===== PROJECT FILES ====="
+          find patrik-v22-android -maxdepth 7 -type f | sort | head -200
       - name: Create custom Android icon
         run: |
           pip install pillow
