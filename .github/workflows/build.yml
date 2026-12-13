@@ -65,9 +65,7 @@ jobs:
           manifest.write_text(text)
           PY
 
-      - name: Add Patrick icon assets
-        run: |
-          unzip -q patrik-icon-assets.zip
+      
           python3 - <<'PY'
           from pathlib import Path
           import re
