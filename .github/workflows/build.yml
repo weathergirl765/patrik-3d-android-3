@@ -25,6 +25,8 @@ jobs:
           cat patrik-v22-android/app/build.gradle
                     echo "===== ANDROID MANIFEST ====="
           cat patrik-v22-android/app/src/main/AndroidManifest.xml
+                    echo "===== MAIN ACTIVITY SEARCH ====="
+          find patrik-v22-android -type f -name "*.kt" -o -name "*.java"
       - name: Create custom Android icon
         run: |
           pip install pillow
