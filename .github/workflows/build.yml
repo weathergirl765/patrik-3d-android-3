@@ -21,6 +21,8 @@ jobs:
           unzip -q patrik-v22-android-project.zip
           echo "===== PROJECT FILES ====="
           find patrik-v22-android -maxdepth 7 -type f | sort | head -200
+                    echo "===== APP BUILD GRADLE ====="
+          cat patrik-v22-android/app/build.gradle
       - name: Create custom Android icon
         run: |
           pip install pillow
