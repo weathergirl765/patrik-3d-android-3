@@ -29,6 +29,8 @@ jobs:
           find patrik-v22-android -type f -name "*.kt" -o -name "*.java"
                     echo "===== MAIN ACTIVITY CODE ====="
           cat patrik-v22-android/app/src/main/java/com/patrik/game/MainActivity.java
+                    echo "===== HTML DEPENDENCIES ====="
+          grep -nE '<script|<link|src=|href=|import ' patrik-v22-android/app/src/main/assets/index.html | head -100
       - name: Create custom Android icon
         run: |
           pip install pillow
