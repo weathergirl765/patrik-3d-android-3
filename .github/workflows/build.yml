@@ -33,6 +33,30 @@ jobs:
           grep -nE '<script|<link|src=|href=|import ' patrik-v22-android/app/src/main/assets/index.html | head -100
                     echo "===== ASSET FILES ====="
           find patrik-v22-android/app/src/main/assets -maxdepth 2 -type f
+          
+      - name: Enable internet permission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          p = Path("patrik-v22-android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+
+          permission = '<uses-permission android:name="android.permission.INTERNET" />'
+
+          if permission not in s:
+              s = re.sub(
+                  r'(<manifest\b[^>]*>)',
+                  r'\1\n    ' + permission,
+                  s,
+                  count=1
+              )
+
+          p.write_text(s)
+          print("Internet permission enabled")
+          PY
+
       - name: Create custom Android icon
         run: |
           pip install pillow
