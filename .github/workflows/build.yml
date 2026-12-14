@@ -351,19 +351,29 @@ jobs:
                   return result.toString();
               }
 
-              private String readVersion(File directory) {
-                  try {
-                      File f = new File(directory, "version.txt");
-                      if (!f.isFile()) return "";
+              
+                 private String readVersion(File directory) {
+                  File f = new File(directory, "version.txt");
+           
+              if (!f.isFile()) return "";
 
-                      return new String(
-                          java.nio.file.Files.readAllBytes(f.toPath()),
-                          "UTF-8"
-                      ).trim();
-                  } catch (Exception e) {
-                      return "";
-                  }
-              }
+    try (FileInputStream in = new FileInputStream(f);
+         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+
+        byte[] buffer = new byte[1024];
+        int n;
+
+        while ((n = in.read(buffer)) != -1) {
+            out.write(buffer, 0, n);
+        }
+
+        return out.toString("UTF-8").trim();
+
+    } catch (Exception e) {
+        return "";
+    }
+}
+
 
               private void deleteTree(File file) {
                   if (!file.exists()) return;
