@@ -353,26 +353,26 @@ jobs:
 
               
                  private String readVersion(File directory) {
+                                private String readVersion(File directory) {
                   File f = new File(directory, "version.txt");
-           
-              if (!f.isFile()) return "";
+                  if (!f.isFile()) return "";
 
-    try (FileInputStream in = new FileInputStream(f);
-         ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                  try (FileInputStream in = new FileInputStream(f);
+                       ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 
-        byte[] buffer = new byte[1024];
-        int n;
+                      byte[] buffer = new byte[1024];
+                      int n;
 
-        while ((n = in.read(buffer)) != -1) {
-            out.write(buffer, 0, n);
-        }
+                      while ((n = in.read(buffer)) != -1) {
+                          out.write(buffer, 0, n);
+                      }
 
-        return out.toString("UTF-8").trim();
+                      return out.toString("UTF-8").trim();
 
-    } catch (Exception e) {
-        return "";
-    }
-}
+                  } catch (Exception e) {
+                      return "";
+                  }
+              }
 
 
               private void deleteTree(File file) {
