@@ -352,7 +352,7 @@ jobs:
               }
 
               
-                 private String readVersion(File directory) {
+         
                                 private String readVersion(File directory) {
                   File f = new File(directory, "version.txt");
                   if (!f.isFile()) return "";
